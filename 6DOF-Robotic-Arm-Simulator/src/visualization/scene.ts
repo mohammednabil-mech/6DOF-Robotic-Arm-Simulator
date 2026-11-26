@@ -10,7 +10,7 @@ export class Viewport {
   private resizeObserver: ResizeObserver;
 
   constructor(private container: HTMLElement) {
-    this.scene.background = new THREE.Color(0x101722);
+    this.scene.background = new THREE.Color(0xf8fafc);
     this.camera.position.set(1.7, 1.45, 2.25);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -19,7 +19,7 @@ export class Viewport {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = 1.0;
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -27,15 +27,15 @@ export class Viewport {
     this.controls.enableDamping = true;
     this.controls.update();
 
-    const ambient = new THREE.HemisphereLight(0xc9e4ff, 0x263344, 2.0);
+    const ambient = new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 1.8);
     this.scene.add(ambient);
-    const key = new THREE.DirectionalLight(0xffffff, 3.2);
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
     key.position.set(2, 4, 3);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     this.scene.add(key);
 
-    const grid = new THREE.GridHelper(3, 30, 0x3d5a72, 0x26394d);
+    const grid = new THREE.GridHelper(3, 30, 0x94a3b8, 0xcbd5e1);
     grid.position.y = 0;
     this.scene.add(grid);
     const axes = new THREE.AxesHelper(0.5);
@@ -43,7 +43,7 @@ export class Viewport {
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(20, 20),
-      new THREE.ShadowMaterial({ opacity: 0.22 })
+      new THREE.ShadowMaterial({ opacity: 0.14 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.005;
